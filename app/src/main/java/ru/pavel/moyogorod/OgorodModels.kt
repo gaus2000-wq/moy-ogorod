@@ -43,8 +43,8 @@ data class Planting(
 )
 
 data class GreenhouseCell(
-    val row: Int, // 0..rows-1, или -1 для поперечины
-    val col: Int, // 0..cols-1 (до 4 столбцов)
+    val row: Int,
+    val col: Int,
     val plantingId: Long? = null,
     val customLabel: String = ""
 )
@@ -53,9 +53,9 @@ data class PlotLocation(
     val id: Long,
     val name: String,
     val isGreenhouse: Boolean,
-    val cols: Int = 4,          // Максимум 4 столбца (по 2 ряда с каждой стороны)
-    val rows: Int = 10,         // Длина теплицы в посадочных местах
-    val hasCrossRow: Boolean = false, // Торцевая поперечина
+    val cols: Int = 4,
+    val rows: Int = 10,
+    val hasCrossRow: Boolean = false,
     val cells: List<GreenhouseCell> = emptyList()
 )
 
@@ -66,7 +66,7 @@ data class HarvestRecord(
     val date: String,
     val amount: Double,
     val unit: HarvestUnit,
-    val cellKey: String = "", // Например "Ряд 1, Место 3" или "Поперечина 2"
+    val cellKey: String = "",
     val note: String = ""
 )
 
@@ -80,23 +80,16 @@ data class OgorodData(
 
 object DateHelper {
     private val fmt = SimpleDateFormat("dd.MM.yyyy", Locale.getDefault())
-    private val shortFmt = SimpleDateFormat("dd.MM", Locale.getDefault())
 
     fun today(): String = fmt.format(Date())
 
     fun parseMillis(dateStr: String, defaultYear: Int = 2026): Long? {
         val clean = dateStr.trim()
         return try {
-            if (clean.count { it == '.' } == 2) {
-                fmt.parse(clean)?.time
-            } else if (clean.count { it == '.' } == 1) {
-                fmt.parse("$clean.$defaultYear")?.time
-            } else {
-                null
-            }
-        } catch (_: Exception) {
-            null
-        }
+            if (clean.count { it == '.' } == 2) fmt.parse(clean)?.time
+            else if (clean.count { it == '.' } == 1) fmt.parse("$clean.$defaultYear")?.time
+            else null
+        } catch (_: Exception) { null }
     }
 
     fun daysBetween(startStr: String, endStr: String, year: Int = 2026): Long? {
@@ -106,7 +99,4 @@ object DateHelper {
         return if (diff >= 0) diff else null
     }
 }
-        )
-        return OgorodData(2026, false, locs, plantings, harvests)
-    }
-}
+
