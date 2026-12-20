@@ -106,31 +106,42 @@ fun MoyOgorodApp() {
                     }
                 )
             },
-            bottomBar = {
-                NavigationBar {
-                    NavigationBarItem(
-                        selected = currentTab == 0,
-                        onClick = { currentTab = 0 },
-                        icon = { Icon(Icons.Default.Eco, contentDescription = "Посадки") },
-                        label = { Text("Посадки") }
-                    )
-                    NavigationBarItem(
-                        selected = currentTab == 1,
-                        onClick = { currentTab = 1 },
-                        icon = { Icon(Icons.Default.GridView, contentDescription = "Участок") },
-                        label = { Text("Участок") }
-                    )
-                    NavigationBarItem(
-                        selected = currentTab == 2,
-                        onClick = { currentTab = 2 },
-                        icon = { Icon(Icons.Default.ShoppingBasket, contentDescription = "Сборы") },
-                        label = { Text("Сборы") }
-                    )
-                    NavigationBarItem(
-                        selected = currentTab == 3,
-                        onClick = { currentTab = 3 },
-                        icon = { Icon(Icons.Default.BarChart, contentDescription = "Итоги") },
-                        label = { Text("Итоги") }
+bottomBar = {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    NavigationBar {
+                        NavigationBarItem(
+                            selected = currentTab == 0,
+                            onClick = { currentTab = 0 },
+                            icon = { Icon(Icons.Default.Eco, contentDescription = "Посадки") },
+                            label = { Text("Посадки") }
+                        )
+                        NavigationBarItem(
+                            selected = currentTab == 1,
+                            onClick = { currentTab = 1 },
+                            icon = { Icon(Icons.Default.GridView, contentDescription = "Участок") },
+                            label = { Text("Участок") }
+                        )
+                        NavigationBarItem(
+                            selected = currentTab == 2,
+                            onClick = { currentTab = 2 },
+                            icon = { Icon(Icons.Default.ShoppingBasket, contentDescription = "Сборы") },
+                            label = { Text("Сборы") }
+                        )
+                        NavigationBarItem(
+                            selected = currentTab == 3,
+                            onClick = { currentTab = 3 },
+                            icon = { Icon(Icons.Default.BarChart, contentDescription = "Итоги") },
+                            label = { Text("Итоги") }
+                        )
+                    }
+                    Text(
+                        text = "Разработчик: просто Паша",
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 6.dp),
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
