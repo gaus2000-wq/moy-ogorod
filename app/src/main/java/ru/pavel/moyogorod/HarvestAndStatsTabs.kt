@@ -1,5 +1,6 @@
 package ru.pavel.moyogorod
 
+import androidx.compose.foundation.clickable
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -110,14 +111,25 @@ private fun AddHarvestDialog(
         title = { Text("Новый сбор ($year)") },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Культура / сорт:", style = MaterialTheme.typography.labelMedium)
-                plantings.take(7).forEach { p ->
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        RadioButton(
-                            selected = selectedPlantingId == p.id,
-                            onClick = { selectedPlantingId = p.id }
-                        )
-                        Text(if (p.variety.isNotBlank()) "${p.culture} — ${p.variety}" else p.culture)
+                Text("Культура / сорт (${plantings.size}):", style = MaterialTheme.typography.labelMedium)
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 210.dp)
+                ) {
+                    items(plantings, key = { it.id }) { p ->
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { selectedPlantingId = p.id }
+                        ) {
+                            RadioButton(
+                                selected = selectedPlantingId == p.id,
+                                onClick = { selectedPlantingId = p.id }
+                            )
+                            Text(if (p.variety.isNotBlank()) "${p.culture} — ${p.variety}" else p.culture)
+                        }
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
